@@ -1,7 +1,16 @@
- * React [[https://github.com/facebook/react][link]]
+* React [[https://github.com/facebook/react][link]]
+** Tutorials
+    * [[https://reactjs.org/tutorial/tutorial.html][tic-tac-toe]]
+** Tests
+   * [[https://reactjs.org/docs/testing.html][Overview]]
+   * [[https://jestjs.io/][Jest]]
+   * [[https://testing-library.com/docs/react-testing-library/intro/][React Testing Library]]
+* ClarityUI [[https://github.com/vmware/clarity][link]]
+  * [[https://clarity.design/storybook/core/iframe.html?id=documentation-react--page&viewMode=story][Install]]
+  * [[https://clarity.design/storybook/core/?path=/story/components-button-getting-started--page][Examples]]
+* Others      
  * TypeScript [[https://www.typescriptlang.org/][link]]
  * React-Router [[https://github.com/ReactTraining/react-router][link]]
- * ClarityUI [[https://github.com/vmware/clarity][link]]
  * ESLint [[https://github.com/eslint/eslint][link]]
  * axios [[https://github.com/axios/axios][link]]
 * Visual Studio Code Extensions [[https://code.visualstudio.com/][link]]
@@ -28,4 +37,6 @@
    ext install vscode-icons-team.vscode-icons
    ext install Zignd.html-css-class-completion
 #+end_src
- 
+** Errors
+*** Cannot use JSX unless the '--jsx' flag is provided.
+    Press =F1= Type: =Typescript: Select TypeScript Version= Press =Enter= and Select =User Workspace Version 4.x.x=

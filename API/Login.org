@@ -1,0 +1,30 @@
+* Login
+  User and Admin login.
+** URL
+   =/login=
+** Method
+   =POST=
+** URL Params
+*** Required:
+*** Optional:
+*** Data Params
+#+begin_src 
+{
+  username : user123,
+  password : password123
+}
+#+end_src
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  token: "token123",
+  role: "user"
+}
+#+end_src
+** Error Response:
+*** Code: 401 UNAUTHORIZED
+*** Content: ={ error : "Login in"}
+** Sample Call:
+** Notes:
