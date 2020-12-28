@@ -1,0 +1,165 @@
+* Template
+Quelle: [[https://gist.github.com/iros/3426278]]
+
+* Login
+  User and Admin login.
+** URL
+   =/account/login=
+** Method
+   =POST=
+** URL Params
+*** Required:
+*** Optional:
+*** Data Params
+#+begin_src 
+{
+  username : user123,
+  password : password123
+}
+#+end_src
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  token: "token123",
+  role: "user"
+}
+#+end_src
+** Error Response:
+*** Code: 401 UNAUTHORIZED
+*** Content: ={ error : "Login in"}=
+
+* Logout
+** URL
+   =/account/logout=
+** Method
+   =POST=
+** URL Params
+*** Required:
+*** Optional:
+*** Data Params
+#+begin_src 
+{
+  token : "token123"
+}
+#+end_src
+
+* Get YAML Service Store Template
+** URL
+   =/servicestore/:name/yaml/=
+** Method
+   =GET=
+** URL Params
+*** Required:
+*** Optional:
+*** Data Params
+#+begin_src 
+{
+  serviceName: "serviceName123",
+}
+#+end_src
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  yaml: "yaml"
+}
+#+end_src
+
+* Get Konfigurations Service Store Template
+** URL
+   =/servicestore/:name/conf=
+** Method
+   =GET=
+** URL Params
+*** Required:
+    =:name= = postgresql, elasticsearch, logstash, kibana
+*** Optional:
+*** Data Params
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  parameter1 : "value1",
+  parameter2 : "value2,
+  ...
+}
+#+end_src
+** Error Response:
+*** Code: 
+*** Content: ={ error : "Error Description"}=
+* Post Konfigurations Service Store Template
+** URL
+   =/servicestore/:name/conf=
+** Method
+   =POST=
+** URL Params
+*** Required:
+    =:name= = postgresql, elasticsearch, logstash, kibana
+*** Optional:
+*** Data Params
+#+begin_src 
+{
+  parameter1 : "value1",
+  parameter2 : "value2,
+  ...
+}
+#+end_src
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  yaml: "yaml"
+}
+#+end_src
+** Error Response:
+*** Code: 401 UNAUTHORIZED
+*** Content: ={ error : "Login in"}=
+
+* Service Create with YAML
+** URL
+   =/servicestore/:name/create/yaml=
+** Method
+   =POST=
+** URL Params
+*** Required:
+*** Optional:
+*** Data Params
+#+begin_src 
+{
+  yaml : "yaml"
+}
+#+end_src
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  serviceName : "Service Name 123"
+}
+#+end_src
+
+* Service Status
+** URL 
+   =/service/status/:optionalServiceName=
+** Method
+   =GET=
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  serviceStatus: [
+    {
+      serviceName : "Service Name 123",
+      createDate : "2020.06.09",
+      status : "Online"
+    },
+    { ...
+  ]
+}
+#+end_src
