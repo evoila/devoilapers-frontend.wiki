@@ -45,7 +45,7 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 }
 #+end_src
 
-* Get YAML Service Store Template
+* Service Store Default Get YAML Template
 ** URL
    =/servicestore/:name/yaml/=
 ** Method
@@ -54,11 +54,6 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 *** Required:
 *** Optional:
 *** Data Params
-#+begin_src 
-{
-  serviceName: "serviceName123",
-}
-#+end_src
 ** Success Response
 *** Code: =200=
 *** Content:
@@ -68,30 +63,7 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 }
 #+end_src
 
-* Get Konfigurations Service Store Template
-** URL
-   =/servicestore/:name/conf=
-** Method
-   =GET=
-** URL Params
-*** Required:
-    =:name= = postgresql, elasticsearch, logstash, kibana
-*** Optional:
-*** Data Params
-** Success Response
-*** Code: =200=
-*** Content:
-#+begin_src 
-{
-  parameter1 : "value1",
-  parameter2 : "value2,
-  ...
-}
-#+end_src
-** Error Response:
-*** Code: 
-*** Content: ={ error : "Error Description"}=
-* Post Konfigurations Service Store Template
+* Service Store Default Post Configurations Template
 ** URL
    =/servicestore/:name/conf=
 ** Method
@@ -120,7 +92,7 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 *** Code: 401 UNAUTHORIZED
 *** Content: ={ error : "Login in"}=
 
-* Service Create with YAML
+* Service Store Create with YAML
 ** URL
    =/servicestore/:name/create/yaml=
 ** Method
@@ -139,13 +111,14 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 *** Content:
 #+begin_src 
 {
+  serviceId : "ID 123",
   serviceName : "Service Name 123"
 }
 #+end_src
 
 * Service Status
 ** URL 
-   =/service/status/:optionalServiceName=
+   =/service/status/:optionalServiceId=
 ** Method
    =GET=
 ** Success Response
@@ -155,11 +128,80 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 {
   serviceStatus: [
     {
+      serviceId : "ID 123"
       serviceName : "Service Name 123",
       createDate : "2020.06.09",
-      status : "Online"
+      status : "Online",
+      ServiceType : "postgresql",
     },
     { ...
   ]
 }
 #+end_src
+
+* Service Get Configuration
+** URL
+   =/service/conf/:serviceId=
+** Method
+   =GET=
+** URL Params
+*** Required:
+*** Optional:
+*** Data Params
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  parameter1 : "value1",
+  parameter2 : "value2,
+  ...
+}
+#+end_src
+** Error Response:
+*** Code: 
+*** Content: ={ error : "Error Description"}=
+
+* Service Get Configuration
+** URL
+   =/service/conf/:serviceId=
+** Method
+   =POST=
+** URL Params
+*** Required:
+*** Optional:
+*** Data Params
+#+begin_src 
+{
+  parameter1 : "value1",
+  parameter2 : "value2,
+  ...
+}
+#+end_src
+** Success Response
+*** Code: =200=
+*** Content:
+** Error Response:
+*** Code: 
+*** Content: ={ error : "Error Description"}=
+
+* Service Get yaml
+** URL
+   =/service/yaml/:serviceId=
+** Method
+   =GET=
+** URL Params
+*** Required:
+*** Optional:
+*** Data Params
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  yaml : "yaml"
+}
+#+end_src
+** Error Response:
+*** Code: 
+*** Content: ={ error : "Error Description"}=
