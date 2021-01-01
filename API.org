@@ -1,16 +1,14 @@
 * Template
 Quelle: [[https://gist.github.com/iros/3426278]]
 
-* Login
+* Login (Must have)
   User and Admin login.
 ** URL
    =/account/login=
 ** Method
    =POST=
 ** URL Params
-*** Required:
-*** Optional:
-*** Data Params
+*** Data Params:
 #+begin_src 
 {
   username : user123,
@@ -22,38 +20,58 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 *** Content:
 #+begin_src 
 {
-  token: "token123",
-  role: "user"
+  token : "token123",
+  role : "user"
 }
 #+end_src
 ** Error Response:
 *** Code: 401 UNAUTHORIZED
 *** Content: ={ error : "Login in"}=
 
-* Logout
+* Logout (Must Have)
 ** URL
    =/account/logout=
 ** Method
    =POST=
 ** URL Params
-*** Required:
-*** Optional:
-*** Data Params
+*** Data Params:
 #+begin_src 
 {
   token : "token123"
 }
 #+end_src
 
-* Service Store Default Get YAML Template
+* Service Store Get Services (Must have)
+** URL
+   =/servicestore/services=
+** Method
+   =GET=
+** Success Response
+*** Code: =200=
+*** Content:
+#+begin_src 
+{
+  services : [
+    {
+      name : "PostgreSQL",
+      description : "This is a Database",
+      image_base64 : "https://en.wikipedia.org/wiki/Data_URI_scheme"     
+    },
+    {
+      ....
+    },
+  ]
+}
+#+end_src
+
+* Service Store Get Default YAML Template (Must have)
 ** URL
    =/servicestore/:name/yaml/=
 ** Method
    =GET=
 ** URL Params
-*** Required:
-*** Optional:
-*** Data Params
+*** Data Params:
+    =name =[string]= = postgresql, elasticsearch, logstash, kibana
 ** Success Response
 *** Code: =200=
 *** Content:
@@ -63,44 +81,34 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 }
 #+end_src
 
-* Service Store Default Post Configurations Template
+* Service Store Get Default Configurations Template (Could Have)
 ** URL
    =/servicestore/:name/conf=
 ** Method
    =POST=
 ** URL Params
 *** Required:
-    =:name= = postgresql, elasticsearch, logstash, kibana
-*** Optional:
-*** Data Params
+    =name =[String]= = postgresql, elasticsearch, logstash, kibana
+*** Data Params:
 #+begin_src 
 {
-  parameter1 : "value1",
-  parameter2 : "value2,
-  ...
-}
-#+end_src
-** Success Response
-*** Code: =200=
-*** Content:
-#+begin_src 
-{
-  yaml: "yaml"
+  parameters : [ "ParameterName1", "ParameterName2", ... ]
 }
 #+end_src
 ** Error Response:
 *** Code: 401 UNAUTHORIZED
 *** Content: ={ error : "Login in"}=
 
-* Service Store Create with YAML
+* Service Store Create with YAML (Must have)
 ** URL
    =/servicestore/:name/create/yaml=
 ** Method
    =POST=
 ** URL Params
 *** Required:
+    =:name= = postgresql, elasticsearch, logstash, kibana
 *** Optional:
-*** Data Params
+*** Data Params:
 #+begin_src 
 {
   yaml : "yaml"
@@ -111,16 +119,18 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 *** Content:
 #+begin_src 
 {
-  serviceId : "ID 123",
   serviceName : "Service Name 123"
 }
 #+end_src
 
-* Service Status
+* Services Get Status (Must have)
 ** URL 
-   =/service/status/:optionalServiceId=
+   =/service/status/:ServiceName=
 ** Method
    =GET=
+** URL Params
+*** Optional:
+    =ServiceName= = Service Name 123
 ** Success Response
 *** Code: =200=
 *** Content:
@@ -128,7 +138,6 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 {
   serviceStatus: [
     {
-      serviceId : "ID 123"
       serviceName : "Service Name 123",
       createDate : "2020.06.09",
       status : "Online",
@@ -139,43 +148,38 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 }
 #+end_src
 
-* Service Get Configuration
+* Service Get YAML (Must have)
 ** URL
-   =/service/conf/:serviceId=
+   =/service/yaml/:serviceName=
 ** Method
    =GET=
 ** URL Params
 *** Required:
-*** Optional:
-*** Data Params
+    =serviceName= = Service Name 123
 ** Success Response
 *** Code: =200=
 *** Content:
 #+begin_src 
 {
-  parameter1 : "value1",
-  parameter2 : "value2,
-  ...
+  yaml : "yaml",
 }
 #+end_src
 ** Error Response:
 *** Code: 
 *** Content: ={ error : "Error Description"}=
 
-* Service Get Configuration
+* Service Get Configuration (Could Have)
 ** URL
-   =/service/conf/:serviceId=
+   =/service/conf/:serviceName=
 ** Method
    =POST=
 ** URL Params
 *** Required:
 *** Optional:
-*** Data Params
+*** Data Params:
 #+begin_src 
 {
-  parameter1 : "value1",
-  parameter2 : "value2,
-  ...
+  parameters : [ "ParameterName1", "ParameterName2", ... ]
 }
 #+end_src
 ** Success Response
@@ -185,23 +189,3 @@ Quelle: [[https://gist.github.com/iros/3426278]]
 *** Code: 
 *** Content: ={ error : "Error Description"}=
 
-* Service Get yaml
-** URL
-   =/service/yaml/:serviceId=
-** Method
-   =GET=
-** URL Params
-*** Required:
-*** Optional:
-*** Data Params
-** Success Response
-*** Code: =200=
-*** Content:
-#+begin_src 
-{
-  yaml : "yaml"
-}
-#+end_src
-** Error Response:
-*** Code: 
-*** Content: ={ error : "Error Description"}=
