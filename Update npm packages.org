@@ -1,0 +1,16 @@
+* How to fix github security warning
+
+#+begin_src 
+
+npm outdated
+npm update
+
+npm audit
+npm audit fix
+
+yarn upgrade --latest
+yarn upgrade-interactive --latest
+
+npm start
+npm test
+#+end_src
