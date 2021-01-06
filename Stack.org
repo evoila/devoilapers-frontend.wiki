@@ -5,9 +5,9 @@
    * [[https://reactjs.org/docs/testing.html][Overview]]
    * [[https://jestjs.io/][Jest]]
    * [[https://testing-library.com/docs/react-testing-library/intro/][React Testing Library]]
-* ClarityUI [[https://github.com/vmware/clarity][link]]
-  * [[https://clarity.design/storybook/core/iframe.html?id=documentation-react--page&viewMode=story][Install]]
-  * [[https://clarity.design/storybook/core/?path=/story/components-button-getting-started--page][Examples]]
+* ClarityUI [[https://next.clarity.design/][link]]
+  * [[https://next.clarity.design/get-started/html/][Install]]
+  * [[https://next.clarity.design/components/][Examples]]
 * Others      
  * TypeScript [[https://www.typescriptlang.org/][link]]
  * React-Router [[https://github.com/ReactTraining/react-router][link]]
