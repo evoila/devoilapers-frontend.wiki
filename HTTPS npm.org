@@ -1,0 +1,3 @@
+* Enable HTTPS
+  The application does start with a self signed certificate. A certificat can be specified by using the following command: 
+  =HTTPS=true SSL_CRT_FILE=cert.crt SSL_KEY_FILE=cert.key npm start=
