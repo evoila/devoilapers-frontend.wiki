@@ -1,5 +1,6 @@
 * [[https://github.com/evoila/devoilapers-frontend/wiki/Home][Home]]
 * [[https://github.com/evoila/devoilapers-frontend/wiki/Softwarestack][Softwarestack]]
+* [[https://github.com/evoila/devoilapers-frontend/wiki/Usefull-links-for-development][Usefull links for development]]
 * React
  * [[https://github.com/evoila/devoilapers-frontend/wiki/Errors][Errors]]
  * [[https://github.com/evoila/devoilapers-frontend/wiki/Update-npm-packages][Update npm packages]]
