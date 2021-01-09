@@ -1,8 +1,8 @@
-* [[https://github.com/evoila/devoilapers-frontend/wiki/home][Home]]
-* [[https://github.com/evoila/devoilapers-frontend/wiki/stack][Stack]]
+* [[https://github.com/evoila/devoilapers-frontend/wiki/Home][Home]]
+* [[https://github.com/evoila/devoilapers-frontend/wiki/Softwarestack][Stack]]
 * React
- * [[https://github.com/evoila/devoilapers-frontend/wiki/tests][Test]]
- * [[https://github.com/evoila/devoilapers-frontend/wiki/update-npm-packages][Update npm packages]]
+ * [[https://github.com/evoila/devoilapers-frontend/wiki/Errors][Errors]]
+ * [[https://github.com/evoila/devoilapers-frontend/wiki/Update-npm-packages][Update npm packages]]
 * API
-  * [[https://github.com/evoila/devoilapers-frontend/wiki/swagger-api-update][Swagger Api Update]]
+  * [[https://github.com/evoila/devoilapers-frontend/wiki/Swagger-Api-update][Swagger Api Update]]
   * [[https://github.com/evoila/devoilapers-frontend/wiki/api][API (outdated)]]
