@@ -1,1 +1,8 @@
- 
+* Swagger Api
+  Swagger codegen is used to generate the frontend api client.
+  The yaml file can be found in the [[https://github.com/evoila/devoilapers-backend/blob/main/api/swagger.yaml][frontend]].
+  A script to to automatically update the api can be found [[https://github.com/evoila/devoilapers-frontend/blob/main/scripts/SwaggerClientTsUpdate.sh][here]].
+
+** Update process:
+   1. =cd scripts=
+   2. =sh SwaggerClientTsUpdate.sh=
