@@ -1,3 +1,0 @@
-* Workarounds
-** SyntaxError: Cannot use import statement outside a module
-  [[https://github.com/facebook/create-react-app/issues/9938]]
